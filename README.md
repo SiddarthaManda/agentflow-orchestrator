@@ -40,9 +40,56 @@ flowchart TD
 The orchestrator executes agents sequentially, maintains shared context, validates outputs, manages bounded retries, and supports optional approval callbacks. Execution events provide visibility into workflow behavior, duration, and status.
 
 
+## Claude Integration
+
+AgentFlow supports optional integration with Anthropic Claude through a dedicated provider adapter while keeping the core orchestration engine independent of external AI providers.
+
+### Installation
+
+Install AgentFlow with Anthropic support:
+
+```bash
+pip install -e ".[anthropic]"
+```
+
+### Configuration
+
+Set the required environment variables:
+
+```bash
+export ANTHROPIC_API_KEY="your-api-key"
+export ANTHROPIC_MODEL="your-model-id"
+```
+
+Never commit API credentials to source control.
+
+### Run the Claude Workflow
+
+```bash
+python examples/claude_workflow.py
+```
+
+The example demonstrates:
+
+- Sequential execution of research, review, and summary agents
+- Shared workflow context
+- Configurable Claude models and system prompts
+- Output validation and bounded retries
+- Execution status and performance tracking
+
+### Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Provider tests use mocked API responses and do not require API credentials or paid API access.
+
+Live execution requires a valid Anthropic API key, an accessible model, and sufficient API credits. Live API compatibility has not yet been verified.
+
 ## Scope
 
-This is a prototype, not a production orchestration platform. No built-in model integration, persistence, parallel execution, sandboxing, timeout enforcement, or security guarantees. The example uses deterministic functions and requires no API key. Execution events are available on the Workflow instance after each run; concurrent use of one instance is unsupported.
+The core engine remains provider independent, with optional Anthropic Claude integration available through a dedicated adapter.
 
 ## Roadmap
 
