@@ -16,6 +16,29 @@ python -m unittest discover -s tests -v
 ## Features
 
 Shared context, bounded retries, output validation, optional approval callbacks, and in-memory execution events with duration and status. Approval rejection stops execution. Retries are immediate; use idempotent agents to avoid repeated side effects. Context copies are shallow, so nested mutable objects are shared.
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Input Context] --> B[Workflow Orchestrator]
+    B --> C[Agent Execution]
+    C --> D{Output Valid?}
+    D -->|No| E{Retries Remaining?}
+    E -->|Yes| C
+    E -->|No| F[Execution Failure]
+    D -->|Yes| G{Approval Required?}
+    G -->|Yes| H{Approved?}
+    H -->|No| I[Execution Rejected]
+    H -->|Yes| J[Update Shared Context]
+    G -->|No| J
+    J --> K{More Agents?}
+    K -->|Yes| C
+    K -->|No| L[Final Output]
+    C -.-> M[Execution Events]
+```
+
+The orchestrator executes agents sequentially, maintains shared context, validates outputs, manages bounded retries, and supports optional approval callbacks. Execution events provide visibility into workflow behavior, duration, and status.
+
 
 ## Scope
 
