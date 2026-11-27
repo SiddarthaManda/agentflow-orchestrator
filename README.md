@@ -1,4 +1,5 @@
 # AgentFlow Orchestrator
+[![Python CI](https://github.com/SiddarthaManda/agentflow-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/SiddarthaManda/agentflow-orchestrator/actions/workflows/ci.yml)
 
 An early-stage, dependency-free Python runner for sequential agent workflows. Agents are ordinary Python callables, so developers can integrate their preferred model SDK or deterministic functions without changing the runner.
 
